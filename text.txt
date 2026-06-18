@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isaac Caasi | Streetwear</title>
+    <!-- Google Fonts for a bold, streetwear aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0b0b;
+            --card-bg: #161616;
+            --text-color: #ffffff;
+            --accent-color: #ff3e3e; /* Fire red accent */
+            --muted-text: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .cart-icon {
+            cursor: pointer;
+            position: relative;
+            font-weight: 700;
+            background: #222;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .cart-icon:hover {
+            background: var(--accent-color);
+        }
+
+        .cart-count {
+            background: #fff;
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        /* --- HERO BANNER --- */
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=1000') center/cover;
+            margin-top: 70px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--muted-text);
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- CATEGORIES TRACK --- */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 5%;
+            overflow-x: auto;
+        }
+
+        .cat-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid #333;
+            padding: 10px 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+            border-color: var(--text-color);
+        }
+
+        /* --- PRODUCT GRID --- */
+        .products-section {
+            padding: 0 5% 60px 5%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid #222;
+            padding: 15px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 300px;
+            background: #2a2a2a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--muted-text);
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 2px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .product-price {
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* --- SIDEBAR CART --- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: #111;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            z-index: 200;
+            transition: 0.4s ease;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .cart-total-section {
+            padding-top: 20px;
+            border-top: 1px solid #222;
+        }
+
+        .total-price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        @media (max-width: 500px) {
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Isaac <span>Caasi</span></div>
+        <div class="cart-icon" onclick="toggleCart()">
+            CART <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <h1>Isaac Caasi</h1>
+        <p>Family • Movement • Nation</p>
+    </section>
+
+    <!-- Category Filters -->
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterCategory('all')">All</button>
+        <button class="cat-btn" onclick="filterCategory('hoodies')">Hoodies</button>
+        <button class="cat-btn" onclick="filterCategory('denims')">Denims</button>
+        <button class="cat-btn" onclick="filterCategory('t-shirts')">T-Shirts</button>
+        <button class="cat-btn" onclick="filterCategory('bags')">Bags</button>
+        <button class="cat-btn" onclick="filterCategory('hats')">Hats</button>
+    </div>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="grid" id="product-grid">
+            <!-- Dynamic products loaded by JS -->
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>YOUR CART</h2>
+            <div class="close-cart" onclick="toggleCart()">✕</div>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Items added will appear here -->
+        </div>
+        <div class="cart-total-section">
+            <div class="total-price-row">
+                <span>TOTAL:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="alert('Checkout integration coming in Step 3!')">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // Sample Streetwear Product Database
+        const products = [
+            { id: 1, name: "Heavyweight Boxy Hoodie", price: 85, category: "hoodies" },
+            { id: 2, name: "Raw Distressed Denim", price: 120, category: "denims" },
+            { id: 3, name: "Graphic Drop-Shoulder Tee", price: 45, category: "t-shirts" },
+            { id: 4, name: "Utility Tactical Crossbody Bag", price: 65, category: "bags" },
+            { id: 5, name: "Washed Canvas Cargo Hat", price: 35, category: "hats" },
+            { id: 6, name: "Cyberpunk Tech Hoodie", price: 95, category: "hoodies" }
+        ];
+
+        let cart = [];
+
+        // Build the product catalog view
+        function displayProducts(items) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = "";
+            items.forEach(product => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <div>
+                            <div class="product-img">[ ${product.category} image placeholder ]</div>
+                            <div class="product-title">${product.name}</div>
+                            <div class="product-price">$${product.price}.00</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">Add To Cart</button>
+                    </div>
+                `;
+            });
+        }
+
+        // Category Filter Logic
+        function filterCategory(category) {
+            // Update active button look
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if(category === 'all') {
+                displayProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                displayProducts(filtered);
+            }
+        }
+
+        // Sidebar Toggle
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+        }
+
+        // Shopping Cart Logic
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Update counts
+            document.getElementById('cart-count').innerText = cart.length;
+            
+            // Populate list
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = "";
+            
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-weight:700; text-transform:uppercase; font-size:14px;">${item.name}</div>
+                            <div style="color:var(--accent-color); font-size:12px; margin-top:4px;">$${item.price}.00</div>
+                        </div>
+                        <span style="cursor:pointer; color:var(--muted-text);" onclick="removeFromCart(${index})">Remove</span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('cart-total').innerText = `$${total}.00`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Initialize App
+        displayProducts(products);
+    </script>
+</body>
+</html>
